@@ -1,0 +1,17 @@
+# Calculateurs Équipement de Bureau, Imprimantes, Scanners & Ergonomie (Open-Source MIT)
+
+> Suite francophone d’outils interactifs exécutés à 100 % dans le navigateur pour calculer le coût réel par page d’une imprimante (ISO/IEC 24711 : cartouches vs réservoirs EcoTank / Smart Tank vs laser), régler la hauteur ergonomique d’un bureau assis-debout (INRS / NF EN 527), vérifier la compatibilité multi-écrans d’une station Thunderbolt MacBook (M1 à M4) et dimensionner l’archivage d’un scanner ADF.
+
+## Calculateurs en ligne
+- [Calculateur Coût Réel par Page & Amortissement 3 Ans (EcoTank vs Laser vs Cartouches)](https://mronedev.github.io/calculateur-equipement-bureau/)
+- [Calculateur Hauteurs Ergonomiques Bureau Assis-Debout & Éclairage Lux](https://mronedev.github.io/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html)
+- [Configurateur Station d’Accueil Thunderbolt & Multi-Écrans MacBook M1 à M4](https://mronedev.github.io/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html)
+- [Simulateur Temps & Poids d’Archivage Scanner ADF (A4 / A3, PPP)](https://mronedev.github.io/calculateur-equipement-bureau/archivage-numerisation-papier.html)
+
+## Guides d’achat et comparatifs matériels de référence
+- [Electronique Bureau : Imprimantes, Scanners & Accessoires Mac](https://electroniquebureau.com/)
+- [Calcul du coût d’impression par page](https://electroniquebureau.com/cout-impression-par-page-calcul/)
+- [Comparatif Epson EcoTank vs HP Smart Tank](https://electroniquebureau.com/epson-ecotank-vs-hp-smart-tank/)
+- [Meilleurs bureaux assis-debout électriques](https://electroniquebureau.com/meilleur-bureau-assis-debout/)
+- [Meilleure station d’accueil MacBook Thunderbolt](https://electroniquebureau.com/meilleure-station-accueil-macbook/)
+- [Comparatif des scanners de bureau rapides](https://electroniquebureau.com/comparatif-scanners-bureau-2026/)

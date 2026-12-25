@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur Hauteur Bureau Assis-Debout & Éclairage INRS</title>
+<meta name="description" content="Calculez en cm vos hauteurs ergonomiques idéales (siège, bureau assis, bureau debout, distance écran) et l’éclairage en Lux selon votre taille.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calculateur Hauteur Bureau Assis-Debout & Éclairage INRS">
+<meta property="og:description" content="Calculez en cm vos hauteurs ergonomiques idéales (siège, bureau assis, bureau debout, distance écran) et l’éclairage en Lux selon votre taille.">
+<meta property="og:url" content="https://mronedev.github.io/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html">
+<link rel="stylesheet" href="/calculateur-equipement-bureau/assets/bureau.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur Hauteurs Ergonomiques Bureau Assis-Debout & Éclairage Lux (INRS)", "url": "https://mronedev.github.io/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html", "inLanguage": "fr-FR", "applicationCategory": "HealthApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/calculateur-equipement-bureau/"><span class="mark"></span>Calculateurs Équipement Bureau</a><nav class="menu"><a href="/calculateur-equipement-bureau/index.html">Coût par Page</a><a href="/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html" style="color:#9A3412;text-decoration:underline">Ergonomie Assis-Debout</a><a href="/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html">Dock & Écrans MacBook</a><a href="/calculateur-equipement-bureau/archivage-numerisation-papier.html">Scanner ADF & Entretien</a><a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Matériel ↗</a></nav></div></header>
+<main class="shell">
+<section class="intro">
+<span class="tag">ERGONOMIE POSTE DE TRAVAIL • REPÈRES INRS &amp; NF EN 527</span>
+<h1>Calculateur de Hauteur Bureau Assis-Debout, Assise &amp; Éclairage</h1>
+<p class="sub">Déterminez au centimètre près vos hauteurs mémorisées idéales (assise du fauteuil, plateau en position assise, plateau debout, bord supérieur de l’écran et flux lumineux en Lux / Lumens) selon votre stature. Retrouvez nos essais complets sur <a href="https://electroniquebureau.com/meilleur-bureau-assis-debout/" target="_blank" rel="noopener">les meilleurs bureaux assis-debout électriques</a> et <a href="https://electroniquebureau.com/meilleur-eclairage-bureau/" target="_blank" rel="noopener">le meilleur éclairage de bureau anti-fatigue</a>.</p>
+</section>
+
+<section class="cols2">
+<div class="pane">
+<h2>1. Votre morphologie et environnement</h2>
+<div class="inp"><label for="taille">Votre taille debout (en cm, avec chaussures habituelles)</label><input type="number" id="taille" value="175" min="145" max="210" step="1" oninput="calcErgo()"></div>
+<div class="inp">
+<label for="diag">Diagonale de votre écran principal</label>
+<select id="diag" onchange="calcErgo()">
+<option value="24">24 pouces (bureautique compacte)</option>
+<option value="27" selected>27 pouces (QHD / 4K standard)</option>
+<option value="32">32 pouces ou UltraWide 34 pouces</option>
+</select>
+</div>
+<div class="inp">
+<label for="lumAmb">Luminosité naturelle de la pièce</label>
+<select id="lumAmb" onchange="calcErgo()">
+<option value="bright">Pièce claire avec fenêtre latérale (complément 350 lm)</option>
+<option value="med" selected>Éclairage intérieur moyen (lampe asymétrique 500 à 700 lm)</option>
+<option value="dark">Travail en soirée / pièce sombre (800 à 1 000 lm + rétroéclairage)</option>
+</select>
+</div>
+</div>
+
+<div class="pane">
+<h2 style="margin-top:0">2. Vos 5 réglages mémorisés recommandés</h2>
+<div class="score">
+<div style="font-size:13px;font-weight:700;color:#0F766E;text-transform:uppercase">Positions plateau Assis / Debout</div>
+<div class="num" id="erMain">72 cm • 109 cm</div>
+<p id="erCycle" style="font-size:14px;color:#0F766E;margin-top:6px">Alternance conseillée : 40 min assis / 15 min debout / 5 min de marche.</p>
+</div>
+<table class="tbl">
+<thead><tr><th>Élément à régler</th><th>Valeur cible</th></tr></thead>
+<tbody>
+<tr><td>Hauteur d’assise du siège (genoux à 90°)</td><td id="eSeat">-</td></tr>
+<tr><td>Hauteur du plateau en position assise</td><td id="eSit">-</td></tr>
+<tr><td>Hauteur du plateau en position debout</td><td id="eStand">-</td></tr>
+<tr><td>Distance yeux / écran (bras tendu)</td><td id="eDist">-</td></tr>
+<tr><td>Éclairement cible sur le plan de travail</td><td id="eLux">-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Équipements Télétravail, Fournitures Ergonomiques &amp; Imprimantes Compactes</h2>
+<div class="cols3">
+<div class="card-link">
+<div><h3>Ergonomie &amp; Confort Visuel</h3><p>Bureaux motorisés à double moteur, barres LED d’écran sans reflet et accessoires anti-TMS.</p></div>
+<div>
+<a href="https://electroniquebureau.com/top-5-fournitures-bureau-ergonomiques/" target="_blank" rel="noopener">Top 5 fournitures ergonomiques →</a><br>
+<a href="https://electroniquebureau.com/fournitures-bureau/" target="_blank" rel="noopener">Rubrique Fournitures de Bureau →</a><br>
+<a href="https://electroniquebureau.com/meilleur-bureau-assis-debout/" target="_blank" rel="noopener">Comparatif Bureaux Assis-Debout →</a><br>
+<a href="https://electroniquebureau.com/meilleur-eclairage-bureau/" target="_blank" rel="noopener">Choisir sa lampe de bureau →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Télétravail &amp; Petits Espaces</h3><p>Imprimantes silencieuses peu encombrantes pour un coin bureau à domicile ou un studio étudiant.</p></div>
+<div>
+<a href="https://electroniquebureau.com/comment-choisir-imprimante-teletravail/" target="_blank" rel="noopener">Imprimante idéale en télétravail →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-compacte/" target="_blank" rel="noopener">Meilleures imprimantes compactes →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-pas-chere-etudiant/" target="_blank" rel="noopener">Imprimantes économiques étudiant →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Impression Nomade Sans Encre</h3><p>Modèles thermiques portables A4 ou de poche fonctionnant sur batterie lors de vos déplacements.</p></div>
+<div>
+<a href="https://electroniquebureau.com/imprimante-mini-thermique-portable/" target="_blank" rel="noopener">Mini imprimante thermique portable →</a><br>
+<a href="https://electroniquebureau.com/meilleure-mini-imprimante-portable/" target="_blank" rel="noopener">Comparatif imprimantes portables →</a><br>
+<a href="https://electroniquebureau.com/blog/" target="_blank" rel="noopener">Tous nos articles et guides →</a>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+function calcErgo(){
+  var h=Math.max(140,Math.min(215,parseFloat(document.getElementById('taille').value)||175));
+  var diag=parseInt(document.getElementById('diag').value,10)||27;
+  var lum=document.getElementById('lumAmb').value;
+  var seat=Math.round(h*0.265);
+  var sit=Math.round(h*0.412);
+  var stand=Math.round(h*0.623);
+  var dist=diag===24?'55 à 65 cm':(diag===27?'65 à 75 cm':'75 à 90 cm');
+  var lux=lum==='bright'?'500 Lux (lampe d’appoint 400 lm, 4000 K)':(lum==='med'?'500 Lux (barre LED asymétrique 600 lm, 4000 K)':'500 à 600 Lux (lampe 850 lm + éclairage indirect 3500-4000 K)');
+  document.getElementById('erMain').textContent=sit+' cm (Assis) • '+stand+' cm (Debout)';
+  document.getElementById('eSeat').textContent=seat+' cm du sol';
+  document.getElementById('eSit').textContent=sit+' cm (coudes posés à 90°)';
+  document.getElementById('eStand').textContent=stand+' cm (épaules relâchées)';
+  document.getElementById('eDist').textContent=dist+' (haut de dalle au niveau des yeux)';
+  document.getElementById('eLux').textContent=lux;
+}
+calcErgo();
+</script>
+</main>
+<footer>
+<p>Calculateurs Équipement de Bureau &amp; Ergonomie (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Guides d’achat et tests matériels : <a href="https://electroniquebureau.com/" target="_blank" rel="noopener">ElectroniqueBureau.com</a> &amp; <a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Imprimantes, Scanners et Mac</a>.</p>
+</footer>
+</body>
+</html>

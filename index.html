@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur Coût par Page Imprimante : EcoTank vs Laser</title>
+<meta name="description" content="Calculez le coût réel par page en centimes et le budget sur 3 ans entre une imprimante à cartouches, à réservoirs EcoTank / Smart Tank ou laser.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/calculateur-equipement-bureau/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calculateur Coût par Page Imprimante : EcoTank vs Laser">
+<meta property="og:description" content="Calculez le coût réel par page en centimes et le budget sur 3 ans entre une imprimante à cartouches, à réservoirs EcoTank / Smart Tank ou laser.">
+<meta property="og:url" content="https://mronedev.github.io/calculateur-equipement-bureau/">
+<link rel="stylesheet" href="/calculateur-equipement-bureau/assets/bureau.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur Coût par Page Imprimante : Cartouches vs EcoTank / Smart Tank vs Laser", "url": "https://mronedev.github.io/calculateur-equipement-bureau/", "inLanguage": "fr-FR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/calculateur-equipement-bureau/"><span class="mark"></span>Calculateurs Équipement Bureau</a><nav class="menu"><a href="/calculateur-equipement-bureau/index.html" style="color:#9A3412;text-decoration:underline">Coût par Page</a><a href="/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html">Ergonomie Assis-Debout</a><a href="/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html">Dock & Écrans MacBook</a><a href="/calculateur-equipement-bureau/archivage-numerisation-papier.html">Scanner ADF & Entretien</a><a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Matériel ↗</a></nav></div></header>
+<main class="shell">
+<section class="intro">
+<span class="tag">NORME ISO/IEC 24711 • COÛT RÉEL À LA PAGE &amp; AMORTISSEMENT 36 MOIS</span>
+<h1>Calculateur de Coût par Page : Cartouches vs Réservoirs vs Laser</h1>
+<p class="sub">Comparez le coût réel en centimes par page et le budget total sur 3 ans (achat de l’imprimante + consommables) entre une jet d’encre à cartouches, un modèle à réservoirs rechargeables (EcoTank / Smart Tank) et une imprimante laser. Consultez la méthode complète sur <a href="https://electroniquebureau.com/cout-impression-par-page-calcul/" target="_blank" rel="noopener">le calcul du coût d’impression par page</a> et le duel <a href="https://electroniquebureau.com/epson-ecotank-vs-hp-smart-tank/" target="_blank" rel="noopener">Epson EcoTank vs HP Smart Tank</a>.</p>
+</section>
+
+<section class="cols2">
+<div class="pane">
+<h2>1. Votre volume mensuel d’impression</h2>
+<div class="inp"><label for="pMonth">Pages imprimées par mois (bureautique + documents)</label><input type="number" id="pMonth" value="250" min="10" max="10000" step="10" oninput="calcPrint()"></div>
+<div class="inp"><label for="cartMachine">Prix d’achat imprimante à cartouches classiques (€)</label><input type="number" id="cartMachine" value="85" min="30" step="5" oninput="calcPrint()"></div>
+<div class="inp"><label for="cartPack">Prix d’un pack cartouches XL (€) / autonomie ISO (pages)</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input type="number" id="cartPrice" value="48" min="5" step="1" oninput="calcPrint()">
+<input type="number" id="cartYield" value="450" min="50" step="50" oninput="calcPrint()">
+</div>
+</div>
+<div class="inp"><label for="tankMachine">Prix d’achat imprimante à réservoirs EcoTank / Smart Tank (€)</label><input type="number" id="tankMachine" value="239" min="100" step="5" oninput="calcPrint()"></div>
+<div class="inp"><label for="tankPack">Jeu de bouteilles d’encre (€) / autonomie ISO (pages)</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input type="number" id="tankPrice" value="42" min="5" step="1" oninput="calcPrint()">
+<input type="number" id="tankYield" value="4500" min="500" step="250" oninput="calcPrint()">
+</div>
+</div>
+<div class="inp"><label for="laserMachine">Prix d’achat imprimante Laser (€) + Toner (€ pour 2 500 pages)</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input type="number" id="laserMachine" value="219" min="80" step="5" oninput="calcPrint()">
+<input type="number" id="laserPrice" value="69" min="10" step="1" oninput="calcPrint()">
+</div>
+</div>
+</div>
+
+<div class="pane">
+<h2 style="margin-top:0">2. Budget cumulé sur 36 mois (machine incluse)</h2>
+<div class="score">
+<div style="font-size:13px;font-weight:700;color:#0F766E;text-transform:uppercase">Économie sur 3 ans avec réservoirs d’encre</div>
+<div class="num" id="prSave">0 €</div>
+<p id="prBreak" style="font-size:14px;color:#0F766E;margin-top:6px"></p>
+</div>
+<table class="tbl">
+<thead><tr><th>Technologie</th><th>Coût / page</th><th>Total 3 ans</th></tr></thead>
+<tbody>
+<tr><td>Jet d’encre à cartouches</td><td id="cCpp">-</td><td id="cTot">-</td></tr>
+<tr><td>Réservoirs (EcoTank / Tank)</td><td id="tCpp">-</td><td id="tTot">-</td></tr>
+<tr><td>Laser (toner sec sans séchage)</td><td id="lCpp">-</td><td id="lTot">-</td></tr>
+</tbody>
+</table>
+<div class="tip">
+<strong>Conseil d’usage :</strong> si vous imprimez moins de 20 pages par mois avec de longues pauses, un toner laser ne sèche jamais, tandis qu’une tête jet d’encre nécessite au moins une impression bimensuelle.
+</div>
+</div>
+</section>
+
+<section>
+<h2>Guides d’Achat Imprimantes, Réservoirs, Laser &amp; Économie d’Encre</h2>
+<div class="cols3">
+<div class="card-link">
+<div><h3>Réservoirs EcoTank vs Cartouches</h3><p>Sélection des meilleures imprimantes sans cartouche et astuces pour réduire sa consommation d’encre.</p></div>
+<div>
+<a href="https://electroniquebureau.com/imprimantes/" target="_blank" rel="noopener">Rubrique Imprimantes →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-sans-cartouche-reservoirs/" target="_blank" rel="noopener">Meilleures imprimantes à réservoirs →</a><br>
+<a href="https://electroniquebureau.com/test-imprimante-epson-ecotank/" target="_blank" rel="noopener">Test complet Epson EcoTank →</a><br>
+<a href="https://electroniquebureau.com/imprimante-hp-ou-epson/" target="_blank" rel="noopener">Comparatif HP ou Epson →</a><br>
+<a href="https://electroniquebureau.com/comment-economiser-encre-imprimante/" target="_blank" rel="noopener">Économiser l’encre au quotidien →</a><br>
+<a href="https://electroniquebureau.com/meilleur-site-achat-cartouche-imprimante/" target="_blank" rel="noopener">Où acheter ses cartouches →</a><br>
+<a href="https://electroniquebureau.com/recycler-cartouches-encre-vide/" target="_blank" rel="noopener">Recycler ses cartouches vides →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Laser Monochrome, Couleur &amp; A3</h3><p>Comparatifs pour volumes soutenus, bureaux partagés, tirages grand format A3 et usages professionnels.</p></div>
+<div>
+<a href="https://electroniquebureau.com/imprimante-laser-vs-jet-encre-2026/" target="_blank" rel="noopener">Laser vs Jet d’encre : le match →</a><br>
+<a href="https://electroniquebureau.com/difference-imprimante-laser-jet-encre/" target="_blank" rel="noopener">Différences techniques Laser / Encre →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-laser-multifonction/" target="_blank" rel="noopener">Meilleures laser multifonctions →</a><br>
+<a href="https://electroniquebureau.com/meilleures-imprimantes-laser-couleur/" target="_blank" rel="noopener">Meilleures laser couleur →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-laser-a3/" target="_blank" rel="noopener">Imprimantes laser grand format A3 →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-professionnelle/" target="_blank" rel="noopener">Imprimantes professionnelles PME →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Multifonctions &amp; Choix Sur Mesure</h3><p>Trouvez le modèle adapté à la fréquence réelle de votre foyer, cabinet ou espace de travail.</p></div>
+<div>
+<a href="https://electroniquebureau.com/" target="_blank" rel="noopener">Accueil Electronique Bureau →</a><br>
+<a href="https://electroniquebureau.com/quelle-imprimante-choisir/" target="_blank" rel="noopener">Guide : quelle imprimante choisir ? →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-multifonction/" target="_blank" rel="noopener">Meilleures multifonctions 3-en-1 →</a><br>
+<a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Tous les comparatifs détaillés →</a>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+function calcPrint(){
+  var pm=Math.max(1,parseFloat(document.getElementById('pMonth').value)||250);
+  var p36=pm*36;
+  var cm=Math.max(0,parseFloat(document.getElementById('cartMachine').value)||85);
+  var cp=Math.max(1,parseFloat(document.getElementById('cartPrice').value)||48);
+  var cy=Math.max(10,parseFloat(document.getElementById('cartYield').value)||450);
+  var tm=Math.max(0,parseFloat(document.getElementById('tankMachine').value)||239);
+  var tp=Math.max(1,parseFloat(document.getElementById('tankPrice').value)||42);
+  var ty=Math.max(100,parseFloat(document.getElementById('tankYield').value)||4500);
+  var lm=Math.max(0,parseFloat(document.getElementById('laserMachine').value)||219);
+  var lp=Math.max(1,parseFloat(document.getElementById('laserPrice').value)||69);
+  var cppCart=cp/cy;
+  var cppTank=tp/ty;
+  var cppLaser=lp/2500;
+  var totCart=cm+(Math.max(0,p36-150)*cppCart);
+  var totTank=tm+(Math.max(0,p36-4000)*cppTank);
+  var totLaser=lm+(Math.max(0,p36-1000)*cppLaser);
+  var save=totCart-totTank;
+  var extraMachine=Math.max(0,tm-cm);
+  var monthlyInkSave=pm*Math.max(0.001,(cppCart-cppTank));
+  var breakMonths=Math.max(1,Math.ceil(extraMachine/monthlyInkSave));
+  document.getElementById('prSave').textContent=(save>=0?Math.round(save).toLocaleString('fr-FR')+' € économisés':'Cartouches suffisantes (faible volume)');
+  document.getElementById('prBreak').textContent='À '+pm+' pages/mois, le surcoût d’achat d’un modèle à réservoirs est rentabilisé en '+breakMonths+' mois.';
+  document.getElementById('cCpp').textContent=(cppCart*100).toFixed(1).replace('.',',')+' cts €';
+  document.getElementById('tCpp').textContent=(cppTank*100).toFixed(2).replace('.',',')+' cts €';
+  document.getElementById('lCpp').textContent=(cppLaser*100).toFixed(1).replace('.',',')+' cts €';
+  document.getElementById('cTot').textContent=Math.round(totCart).toLocaleString('fr-FR')+' €';
+  document.getElementById('tTot').textContent=Math.round(totTank).toLocaleString('fr-FR')+' €';
+  document.getElementById('lTot').textContent=Math.round(totLaser).toLocaleString('fr-FR')+' €';
+}
+calcPrint();
+</script>
+</main>
+<footer>
+<p>Calculateurs Équipement de Bureau &amp; Ergonomie (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Guides d’achat et tests matériels : <a href="https://electroniquebureau.com/" target="_blank" rel="noopener">ElectroniqueBureau.com</a> &amp; <a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Imprimantes, Scanners et Mac</a>.</p>
+</footer>
+</body>
+</html>

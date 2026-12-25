@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Temps & Poids PDF Scanner ADF (A4 / A3, PPP)</title>
+<meta name="description" content="Estimez la durée de numérisation recto-verso d’un lot papier et la taille des fichiers PDF selon le format ISO (A4, A3) et la résolution en PPP.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/calculateur-equipement-bureau/archivage-numerisation-papier.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Simulateur Temps & Poids PDF Scanner ADF (A4 / A3, PPP)">
+<meta property="og:description" content="Estimez la durée de numérisation recto-verso d’un lot papier et la taille des fichiers PDF selon le format ISO (A4, A3) et la résolution en PPP.">
+<meta property="og:url" content="https://mronedev.github.io/calculateur-equipement-bureau/archivage-numerisation-papier.html">
+<link rel="stylesheet" href="/calculateur-equipement-bureau/assets/bureau.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur Temps & Poids d’Archivage Scanner ADF (A4 / A3, PPP) et Entretien", "url": "https://mronedev.github.io/calculateur-equipement-bureau/archivage-numerisation-papier.html", "inLanguage": "fr-FR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/calculateur-equipement-bureau/"><span class="mark"></span>Calculateurs Équipement Bureau</a><nav class="menu"><a href="/calculateur-equipement-bureau/index.html">Coût par Page</a><a href="/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html">Ergonomie Assis-Debout</a><a href="/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html">Dock & Écrans MacBook</a><a href="/calculateur-equipement-bureau/archivage-numerisation-papier.html" style="color:#9A3412;text-decoration:underline">Scanner ADF & Entretien</a><a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Matériel ↗</a></nav></div></header>
+<main class="shell">
+<section class="intro">
+<span class="tag">NUMÉRISATION DOCUMENTAIRE • CHARGEUR ADF, PPP &amp; ENTRETIEN</span>
+<h1>Simulateur de Numérisation Scanner ADF, Poids PDF &amp; Diagnostic</h1>
+<p class="sub">Estimez la durée réelle de numérisation d’une archive papier et l’espace disque PDF/TIFF occupé selon la cadence du scanner (pages/min ou images/min recto-verso), le format ISO (A4, A3, A5) et la résolution en PPP (DPI). Retrouvez le <a href="https://electroniquebureau.com/comparatif-scanners-bureau-2026/" target="_blank" rel="noopener">comparatif des scanners de bureau rapides</a> et les explications sur <a href="https://electroniquebureau.com/difference-dpi-ppp-scanner/" target="_blank" rel="noopener">la différence entre DPI et PPP sur un scanner</a>.</p>
+</section>
+
+<section class="cols2">
+<div class="pane">
+<h2>1. Paramètres de votre lot à numériser</h2>
+<div class="inp"><label for="nbSheets">Nombre total de feuilles papier à archiver</label><input type="number" id="nbSheets" value="500" min="1" max="100000" step="50" oninput="calcScan()"></div>
+<div class="inp">
+<label for="scanType">Type de scanner utilisé</label>
+<select id="scanType" onchange="calcScan()">
+<option value="flat">Scanner à plat vitre manuelle (~4 pages/min)</option>
+<option value="port">Scanner portable feuille à feuille (~12 pages/min)</option>
+<option value="adf" selected>Scanner de bureau ADF recto-verso monopasse (40 ppm / 80 ipm)</option>
+</select>
+</div>
+<div class="inp">
+<label for="fmtPap">Format de papier ISO 216</label>
+<select id="fmtPap" onchange="calcScan()">
+<option value="0.5">Format A5 (148 x 210 mm - factures / ordonnances)</option>
+<option value="1" selected>Format A4 standard (210 x 297 mm)</option>
+<option value="2">Grand format A3 (297 x 420 mm - plans / registres)</option>
+</select>
+</div>
+<div class="inp">
+<label for="resPpp">Profil de résolution et colorimétrie</label>
+<select id="resPpp" onchange="calcScan()">
+<option value="0.09" selected>300 PPP Noir &amp; Blanc / OCR texte (recommandé comptabilité)</option>
+<option value="0.32">300 PPP Couleur PDF compressé (contrats tamponnés)</option>
+<option value="1.45">600 PPP Couleur haute fidélité (photos &amp; originaux graphiques)</option>
+</select>
+</div>
+</div>
+
+<div class="pane">
+<h2 style="margin-top:0">2. Temps estimé &amp; volume de stockage</h2>
+<div class="score">
+<div style="font-size:13px;font-weight:700;color:#0F766E;text-transform:uppercase">Durée totale de numérisation (hors tri d’agrafes)</div>
+<div class="num" id="scTime">13 minutes</div>
+<p id="scSizeNote" style="font-size:14px;color:#0F766E;margin-top:6px"></p>
+</div>
+<table class="tbl">
+<thead><tr><th>Indicateur d’archivage</th><th>Estimation</th></tr></thead>
+<tbody>
+<tr><td>Faces générées (en recto-verso)</td><td id="sFaces">-</td></tr>
+<tr><td>Poids moyen par face PDF</td><td id="sPerPage">-</td></tr>
+<tr><td>Volume disque total du lot</td><td id="sTotalMb">-</td></tr>
+</tbody>
+</table>
+<div class="tip">
+<strong>Diagnostic rapide qualité :</strong> une ligne verticale fine sur toutes les pages ADF provient d’une poussière sur la fine bande de verre du chargeur ; une impression qui tire vers le rose indique une buse cyan ou jaune obstruée.
+</div>
+</div>
+</section>
+
+<section>
+<h2>Guides Scanners Mac/PC, Formats Papier &amp; Dépannage</h2>
+<div class="cols3">
+<div class="card-link">
+<div><h3>Choisir &amp; Connecter son Scanner</h3><p>Scanners ADF rapides, modèles portables, compatibilité macOS Image Capture et pièges à éviter.</p></div>
+<div>
+<a href="https://electroniquebureau.com/scanners/" target="_blank" rel="noopener">Rubrique Scanners →</a><br>
+<a href="https://electroniquebureau.com/meilleur-scanner-mac/" target="_blank" rel="noopener">Meilleur scanner compatible Mac →</a><br>
+<a href="https://electroniquebureau.com/scanner-portable-vs-scanner-plat/" target="_blank" rel="noopener">Scanner portable vs scanner à plat →</a><br>
+<a href="https://electroniquebureau.com/erreurs-eviter-achat-scanner/" target="_blank" rel="noopener">Erreurs à éviter à l’achat →</a><br>
+<a href="https://electroniquebureau.com/comment-connecter-scanner-mac/" target="_blank" rel="noopener">Connecter un scanner sur Mac →</a><br>
+<a href="https://electroniquebureau.com/comment-scanner-document-mac/" target="_blank" rel="noopener">Numériser un document sous macOS →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Résolution PPP &amp; Formats Papier</h3><p>Maîtrisez les dimensions A0 à A6, le grammage g/m² et le réglage optimal entre 150, 300 et 600 PPP.</p></div>
+<div>
+<a href="https://electroniquebureau.com/formats-papier-guide/" target="_blank" rel="noopener">Guide des formats de papier A3/A4/A5 →</a><br>
+<a href="https://electroniquebureau.com/comprendre-resolution-impression/" target="_blank" rel="noopener">Comprendre la résolution d’impression →</a><br>
+<a href="https://electroniquebureau.com/difference-dpi-ppp-scanner/" target="_blank" rel="noopener">DPI vs PPP en numérisation →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Nettoyage &amp; Dépannage Couleurs</h3><p>Éliminez les traces sur la vitre optique, débouchez les têtes d’impression et corrigez les dérives roses.</p></div>
+<div>
+<a href="https://electroniquebureau.com/comment-nettoyer-vitre-scanner/" target="_blank" rel="noopener">Nettoyer une vitre de scanner sans rayure →</a><br>
+<a href="https://electroniquebureau.com/guide-entretien-imprimante/" target="_blank" rel="noopener">Guide complet d’entretien imprimante →</a><br>
+<a href="https://electroniquebureau.com/pourquoi-imprimante-imprime-rose/" target="_blank" rel="noopener">Pourquoi mon imprimante imprime en rose ? →</a>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+function calcScan(){
+  var sh=Math.max(1,parseFloat(document.getElementById('nbSheets').value)||500);
+  var st=document.getElementById('scanType').value;
+  var fmt=parseFloat(document.getElementById('fmtPap').value)||1;
+  var mbBase=parseFloat(document.getElementById('resPpp').value)||0.09;
+  var ppm=st==='flat'?4:(st==='port'?12:40);
+  var faces=st==='adf'?sh*2:sh;
+  var mins=Math.max(1,Math.ceil((st==='adf'?sh:faces)/ppm));
+  var perFaceMb=mbBase*fmt;
+  var totMb=faces*perFaceMb;
+  var timeTxt=mins>=60?(Math.floor(mins/60)+' h '+(mins%60)+' min'):(mins+' min');
+  var sizeTxt=totMb>=1024?((totMb/1024).toFixed(2).replace('.',',')+' Go'):(Math.round(totMb).toLocaleString('fr-FR')+' Mo');
+  document.getElementById('scTime').textContent=timeTxt;
+  document.getElementById('scSizeNote').textContent='Un chargeur ADF recto-verso monopasse traite les deux faces simultanément en un seul passage.';
+  document.getElementById('sFaces').textContent=faces.toLocaleString('fr-FR')+' pages PDF';
+  document.getElementById('sPerPage').textContent=Math.round(perFaceMb*1024).toLocaleString('fr-FR')+' Ko / page';
+  document.getElementById('sTotalMb').textContent=sizeTxt;
+}
+calcScan();
+</script>
+</main>
+<footer>
+<p>Calculateurs Équipement de Bureau &amp; Ergonomie (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Guides d’achat et tests matériels : <a href="https://electroniquebureau.com/" target="_blank" rel="noopener">ElectroniqueBureau.com</a> &amp; <a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Imprimantes, Scanners et Mac</a>.</p>
+</footer>
+</body>
+</html>

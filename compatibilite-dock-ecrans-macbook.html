@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compatibilité Multi-Écrans & Dock Thunderbolt MacBook</title>
+<meta name="description" content="Vérifiez combien d’écrans externes 4K/5K votre MacBook (puces M1, M2, M3, M4, Pro ou Max) supporte et quelle puissance USB-C Power Delivery choisir.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Compatibilité Multi-Écrans & Dock Thunderbolt MacBook">
+<meta property="og:description" content="Vérifiez combien d’écrans externes 4K/5K votre MacBook (puces M1, M2, M3, M4, Pro ou Max) supporte et quelle puissance USB-C Power Delivery choisir.">
+<meta property="og:url" content="https://mronedev.github.io/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html">
+<link rel="stylesheet" href="/calculateur-equipement-bureau/assets/bureau.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Configurateur Station d’Accueil Thunderbolt / USB-C & Multi-Écrans MacBook M1 à M4", "url": "https://mronedev.github.io/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html", "inLanguage": "fr-FR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/calculateur-equipement-bureau/"><span class="mark"></span>Calculateurs Équipement Bureau</a><nav class="menu"><a href="/calculateur-equipement-bureau/index.html">Coût par Page</a><a href="/calculateur-equipement-bureau/ergonomie-bureau-assis-debout.html">Ergonomie Assis-Debout</a><a href="/calculateur-equipement-bureau/compatibilite-dock-ecrans-macbook.html" style="color:#9A3412;text-decoration:underline">Dock & Écrans MacBook</a><a href="/calculateur-equipement-bureau/archivage-numerisation-papier.html">Scanner ADF & Entretien</a><a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Matériel ↗</a></nav></div></header>
+<main class="shell">
+<section class="intro">
+<span class="tag">ÉCOSYSTÈME MACBOOK • THUNDERBOLT 4, USB-C &amp; POWER DELIVERY</span>
+<h1>Vérificateur Multi-Écrans Externes &amp; Station d’Accueil MacBook</h1>
+<p class="sub">Vérifiez combien d’écrans externes 4K, 5K ou 6K votre puce Apple Silicon (M1, M2, M3, M4, Pro ou Max) pilote nativement par câble Thunderbolt, et calculez la puissance de charge Power Delivery (W) indispensable sur votre dock. Consultez les sélections <a href="https://electroniquebureau.com/meilleure-station-accueil-macbook/" target="_blank" rel="noopener">meilleure station d’accueil MacBook</a> et <a href="https://electroniquebureau.com/meilleur-ecran-externe-macbook/" target="_blank" rel="noopener">meilleur écran externe pour MacBook</a>.</p>
+</section>
+
+<section class="cols2">
+<div class="pane">
+<h2>1. Votre modèle de MacBook et écrans visés</h2>
+<div class="inp">
+<label for="chip">Génération et puce de votre MacBook</label>
+<select id="chip" onchange="calcMac()">
+<option value="m12">MacBook Air / Pro 13" puce M1 ou M2 standard</option>
+<option value="m3">MacBook Air M3 (mode capot ouvert ou fermé)</option>
+<option value="m4" selected>MacBook Pro / Air puce M4 standard</option>
+<option value="pro">MacBook Pro 14" / 16" puce M1/M2/M3/M4 Pro</option>
+<option value="max">MacBook Pro 14" / 16" puce M1/M2/M3/M4 Max</option>
+</select>
+</div>
+<div class="inp">
+<label for="chassis">Format pour le dimensionnement Power Delivery</label>
+<select id="chassis" onchange="calcMac()">
+<option value="air">MacBook Air 13" ou 15" (charge optimale 65 W)</option>
+<option value="pro14" selected>MacBook Pro 14" (charge optimale 96 W)</option>
+<option value="pro16">MacBook Pro 16" (charge rapide 140 W PD 3.1)</option>
+</select>
+</div>
+<div class="inp">
+<label for="nbScr">Nombre d’écrans externes 4K 60 Hz souhaités</label>
+<select id="nbScr" onchange="calcMac()">
+<option value="1">1 écran externe 4K / 5K</option>
+<option value="2" selected>2 écrans externes 4K 60 Hz</option>
+<option value="3">3 écrans externes ou plus</option>
+</select>
+</div>
+</div>
+
+<div class="pane">
+<h2 style="margin-top:0">2. Verdict de compatibilité matérielle</h2>
+<div class="score">
+<div style="font-size:13px;font-weight:700;color:#0F766E;text-transform:uppercase">Type de station d’accueil recommandé</div>
+<div class="num" id="mDockType">Thunderbolt 4 (96 W PD)</div>
+<p id="mNativeNote" style="font-size:14px;color:#0F766E;margin-top:6px"></p>
+</div>
+<table class="tbl">
+<thead><tr><th>Critère technique</th><th>Spécification requise</th></tr></thead>
+<tbody>
+<tr><td>Support multi-écrans natif macOS</td><td id="mNat">-</td></tr>
+<tr><td>Protocole du hub / station</td><td id="mProto">-</td></tr>
+<tr><td>Puissance USB-C Power Delivery</td><td id="mWatt">-</td></tr>
+</tbody>
+</table>
+<div class="tip">
+<strong>Important sous macOS :</strong> contrairement à Windows, macOS ne gère pas le chaînage DisplayPort MST sur un simple hub USB-C ; pour deux écrans étendus indépendants en un seul câble, exigez une vraie station Thunderbolt 4 (ou DisplayLink sur M1/M2).
+</div>
+</div>
+</section>
+
+<section>
+<h2>Accessoires Mac, Impression Wi-Fi &amp; Tirages Photo</h2>
+<div class="cols3">
+<div class="card-link">
+<div><h3>Périphériques &amp; Hubs MacBook</h3><p>Stations Thunderbolt, moniteurs USB-C haute densité PPP et accessoires essentiels au bureau.</p></div>
+<div>
+<a href="https://electroniquebureau.com/accessoires-mac/" target="_blank" rel="noopener">Rubrique Accessoires Mac →</a><br>
+<a href="https://electroniquebureau.com/accessoires-indispensables-macbook/" target="_blank" rel="noopener">Accessoires indispensables MacBook →</a><br>
+<a href="https://electroniquebureau.com/meilleure-station-accueil-macbook/" target="_blank" rel="noopener">Stations d’accueil MacBook →</a><br>
+<a href="https://electroniquebureau.com/meilleur-ecran-externe-macbook/" target="_blank" rel="noopener">Écrans externes pour MacBook →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>AirPrint, Wi-Fi Direct &amp; Mobile</h3><p>Imprimez sans pilote depuis macOS, iPhone ou smartphone Android même sans box Internet.</p></div>
+<div>
+<a href="https://electroniquebureau.com/meilleure-imprimante-wifi-macbook/" target="_blank" rel="noopener">Meilleure imprimante Wi-Fi MacBook →</a><br>
+<a href="https://electroniquebureau.com/wifi-direct-impression-guide/" target="_blank" rel="noopener">Guide complet Wi-Fi Direct →</a><br>
+<a href="https://electroniquebureau.com/imprimer-depuis-android-sans-wifi/" target="_blank" rel="noopener">Imprimer depuis Android sans Wi-Fi →</a>
+</div>
+</div>
+<div class="card-link">
+<div><h3>Impression Photo &amp; Tirages</h3><p>Imprimantes photo sublimation thermique de poche et comparatif des laboratoires photo en ligne.</p></div>
+<div>
+<a href="https://electroniquebureau.com/comparatif-imprimantes-photo-portables/" target="_blank" rel="noopener">Comparatif imprimantes photo portables →</a><br>
+<a href="https://electroniquebureau.com/meilleure-imprimante-photo-portable/" target="_blank" rel="noopener">Meilleure imprimante photo portable →</a><br>
+<a href="https://electroniquebureau.com/meilleur-site-imprimer-photos/" target="_blank" rel="noopener">Meilleurs sites pour imprimer ses photos →</a>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+function calcMac(){
+  var chip=document.getElementById('chip').value;
+  var ch=document.getElementById('chassis').value;
+  var n=parseInt(document.getElementById('nbScr').value,10)||2;
+  var w=ch==='air'?'65 W minimum (chargeur/dock PD 3.0)':(ch==='pro14'?'96 W Power Delivery recommandé':'140 W PD 3.1 (ou MagSafe 3 dédié + dock 96 W)');
+  var wShort=ch==='air'?'65 W PD':(ch==='pro14'?'96 W PD':'140 W PD');
+  var nat='',proto='',head='',note='';
+  if(chip==='m12'){
+    nat='1 seul écran externe natif';
+    if(n===1){head='Hub USB-C DP 1.4 ('+wShort+')';proto='USB-C DisplayPort Alt Mode ou Thunderbolt';note='Support natif fluide d’un écran jusqu’en 6K 60 Hz.';}
+    else{head='Dock DisplayLink obligatoire ('+wShort+')';proto='Station certifiée DisplayLink + pilote macOS';note='Les puces M1/M2 de base limitent la sortie native à 1 écran : une puce DisplayLink contourne cette limite en bureautique.';}
+  }else if(chip==='m3'){
+    nat='1 écran capot ouvert / 2 écrans capot fermé';
+    if(n===1){head='Hub USB-C / TB4 ('+wShort+')';proto='USB-C DP 1.4 ou Thunderbolt 4';note='1 écran externe natif avec l’écran du MacBook ouvert.';}
+    else if(n===2){head='Dock Thunderbolt 4 ('+wShort+')';proto='Station Thunderbolt 4 (capot MacBook fermé)';note='Fermez le capot du MacBook Air M3 (mode Clamshell sur secteur) pour activer nativement vos 2 écrans 4K.';}
+    else{head='Station DisplayLink ('+wShort+')';proto='Station hybride Thunderbolt + DisplayLink';note='Au-delà de 2 écrans sur M3 standard, un module DisplayLink est requis.';}
+  }else if(chip==='m4'||chip==='pro'){
+    nat='Jusqu’à 2 écrans externes natifs (capot ouvert)';
+    if(n<=2){head='Dock Thunderbolt 4 ('+wShort+')';proto='Station Thunderbolt 4 (40 Gbps, double flux vidéo)';note='Excellente compatibilité : 2 écrans 4K/6K natifs via un seul câble Thunderbolt 4, même capot ouvert.';}
+    else{head='Dock TB4 + DisplayLink ('+wShort+')';proto='Station Thunderbolt 4 hybride';note='Pour 3 écrans externes, passez sur une puce Max ou un dock DisplayLink.';}
+  }else{
+    nat='Jusqu’à 4 écrans externes natifs';
+    head='Station Thunderbolt 4 / 5 Pro ('+wShort+')';
+    proto='Station Thunderbolt 4 / 5 haut débit';
+    note='Les puces Apple Max gèrent jusqu’à 4 moniteurs haute définition sans aucun adaptateur logiciel.';
+  }
+  document.getElementById('mDockType').textContent=head;
+  document.getElementById('mNativeNote').textContent=note;
+  document.getElementById('mNat').textContent=nat;
+  document.getElementById('mProto').textContent=proto;
+  document.getElementById('mWatt').textContent=w;
+}
+calcMac();
+</script>
+</main>
+<footer>
+<p>Calculateurs Équipement de Bureau &amp; Ergonomie (Open-Source MIT) • Hébergé sur <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Guides d’achat et tests matériels : <a href="https://electroniquebureau.com/" target="_blank" rel="noopener">ElectroniqueBureau.com</a> &amp; <a href="https://electroniquebureau.com/comparatifs/" target="_blank" rel="noopener">Comparatifs Imprimantes, Scanners et Mac</a>.</p>
+</footer>
+</body>
+</html>

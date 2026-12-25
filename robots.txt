@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mronedev.github.io/calculateur-equipement-bureau/sitemap.xml
